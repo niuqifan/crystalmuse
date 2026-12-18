@@ -86,3 +86,12 @@ footer{grid-template-columns:1fr;padding:38px 20px}
 .section-heading{display:block}
 .section-heading>p:last-child{margin-top:10px}
 }
+
+.retail-wholesale p a{color:var(--purple-deep);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:380px){
+  .site-header{gap:8px;padding:10px 12px}
+  .brand{gap:5px}
+  .brand strong{font-size:14px;letter-spacing:.025em}
+  .brand img{width:30px;height:30px}
+  .header-cta{padding:9px 10px;font-size:12px;text-align:center}
+}

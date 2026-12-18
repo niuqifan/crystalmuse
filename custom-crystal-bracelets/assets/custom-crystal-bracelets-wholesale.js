@@ -25,11 +25,23 @@
   const form = document.querySelector('[data-avb-bracelet-form]');
   if(!form) return;
   const emailButton = form.querySelector('[data-avb-email-inquiry]');
+  const pageType = form.dataset?.pageType || 'custom_crystal_bracelets';
+  const subject = {
+    custom_crystal_bracelets: 'Custom crystal bracelet inquiry',
+    wholesale_crystal_bracelets: 'Wholesale crystal bracelet quote',
+    wholesale_crystal_jewelry: 'Wholesale crystal jewelry catalog and pricing'
+  }[pageType];
+
+  document.querySelectorAll('[data-quote-stone]').forEach(function(link){
+    link.addEventListener('click', function(){
+      form.elements.stone.value = link.dataset.quoteStone;
+    });
+  });
 
   function trackContactIntent(method){
     if(typeof window.gtag === 'function'){
       window.gtag('event', 'contact_' + method + '_open', {
-        page_type: 'custom_crystal_bracelets'
+        page_type: pageType
       });
     }
   }
@@ -37,21 +49,24 @@
   function inquiryMessage(){
     const data = new FormData(form);
     const lines = [
-      'Custom Crystal Bracelets & Jewelry Wholesale Inquiry',
+      subject,
       '----------------------------------------------------',
       'Name / Company: ' + (data.get('name') || ''),
       'Email: ' + (data.get('email') || ''),
-      'Gemstone Type: ' + (data.get('stone') || ''),
-      'Bead Diameter: ' + (data.get('diameter') || ''),
+      data.get('range') && 'Collection: ' + data.get('range'),
+      data.get('stone') && 'Gemstone: ' + data.get('stone'),
+      data.get('diameter') && 'Bead diameter: ' + data.get('diameter'),
       'Estimated Quantity: ' + (data.get('quantity') || ''),
-      'Logo Card / Charm: ' + (data.get('branding') || ''),
+      data.get('branding') && 'Branding: ' + data.get('branding'),
       'Packaging Style: ' + (data.get('packaging') || ''),
-      'Fulfillment Need: ' + (data.get('fulfillment') || ''),
+      data.get('fulfillment') && 'Fulfillment: ' + data.get('fulfillment'),
+      data.get('destination') && 'Ship to: ' + data.get('destination'),
+      data.get('reference') && 'Design reference: ' + data.get('reference'),
       '',
-      'Custom Requirements:',
+      'Order details:',
       data.get('message') || ''
     ];
-    return lines.join('\n');
+    return lines.filter(line => line != null).join('\n');
   }
 
   form.addEventListener('submit', function(event){
@@ -65,7 +80,7 @@
       if(!form.reportValidity()) return;
       trackContactIntent('email');
       window.location.href = 'mailto:niuqifan764@gmail.com?subject=' +
-        encodeURIComponent('Custom crystal bracelet inquiry') +
+        encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(inquiryMessage());
     });
   }
