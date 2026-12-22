@@ -9,6 +9,9 @@
       if(String(value).trim()) lines.push(`${key}: ${value}`);
     }
     lines.unshift('Natural Crystal Sourcing Factory Verification Request', '----------------------------------------------------');
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'contact_whatsapp_open', { page_type: 'crystal_factory', transport_type: 'beacon' });
+    }
     window.location.href = `https://wa.me/8617629173592?text=${encodeURIComponent(lines.join('\n'))}`;
   });
 })();

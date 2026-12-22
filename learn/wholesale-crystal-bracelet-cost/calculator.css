@@ -1,0 +1,15 @@
+.cost-guide{width:min(920px,90%);margin:3.5rem auto 5rem}
+.cost-guide #calculator,.cost-guide #inquiry{scroll-margin-top:110px}
+.quote-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.quote-columns fieldset{min-width:0;margin:0;border:1px solid var(--line);border-radius:18px;padding:1.25rem;background:white}
+.quote-columns legend{font:600 1.45rem Georgia,serif;color:var(--plum);padding:0 .45rem}
+.quote-columns label{display:block;color:var(--ink);font-size:.95rem;margin-bottom:.8rem}
+.quote-columns input{display:block;margin-top:.25rem;width:100%;min-height:44px;background:#fffdfa;border:1px solid #a99aad;border-radius:8px;color:var(--ink);font:inherit;font-size:1rem;padding:.45rem .65rem}
+.quote-columns input:focus-visible,.cost-controls button:focus-visible{outline:3px solid #b98545;outline-offset:3px}
+.cost-result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem;padding:1rem .85rem;border-radius:12px;background:#f3edf6;font-size:.95rem;color:var(--plum)}
+.cost-result output{text-align:right;font-weight:700;overflow-wrap:anywhere}
+.cost-controls{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.25rem}
+.cost-controls button{background:var(--plum);border:1px solid var(--plum);color:white;border-radius:50px;padding:.75rem 1.35rem;font:600 1rem system-ui;cursor:pointer}
+.cost-controls [type=reset]{background:white;color:var(--plum)}
+#difference:not(:empty){border-left:3px solid #88629e;padding-left:1rem;font-weight:600;color:var(--plum)}
+@media(max-width:680px){.quote-columns{grid-template-columns:1fr}.cost-guide{margin-top:2rem}.quote-columns fieldset{padding:1rem}}

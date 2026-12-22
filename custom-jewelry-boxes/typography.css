@@ -110,3 +110,4 @@ h1 em {
 .floating-whatsapp:focus-visible { outline: 3px solid #6d3c92; outline-offset: 4px; }
 @media (max-width: 620px) { .floating-whatsapp { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); min-height: 46px; padding: 10px 15px; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .floating-whatsapp { transition: none; } .floating-whatsapp:hover { transform: none; } }
+@media(max-width:375px){.header .nav-row{gap:8px}.header .brand{font-size:14px;letter-spacing:.04em;gap:6px}.mobile-nav summary{padding-inline:10px}}

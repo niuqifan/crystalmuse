@@ -68,3 +68,4 @@ a{color:inherit;text-decoration:none}.ag-wrap{width:min(1180px,calc(100% - 40px)
 .ag-related-grid{grid-template-columns:repeat(3,1fr)}
 @media (max-width:980px){.ag-related-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.ag-related-grid{grid-template-columns:1fr}}
+@media(max-width:389px){.ag-site-header{gap:6px;padding-inline:10px}.ag-site-brand{gap:5px}.ag-site-brand strong{font-size:14px;letter-spacing:.01em}.ag-site-quote{padding-inline:8px;font-size:11px}}

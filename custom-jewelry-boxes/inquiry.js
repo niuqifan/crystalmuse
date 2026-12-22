@@ -36,6 +36,10 @@ form.addEventListener('submit', event => {
     `Design details / preferred date: ${data.get('details') || 'To be discussed'}`,
     'Please confirm feasibility, MOQ, sample charges, unit price, production timing and shipping costs.'
   ];
+  if (typeof window.gtag === 'function') {
+    const channel = event.submitter?.value === 'whatsapp' ? 'whatsapp' : 'email';
+    window.gtag('event', 'contact_' + channel + '_open', { page_type: 'custom_jewelry_boxes', transport_type: 'beacon' });
+  }
   const message = lines.join('\n');
   if (event.submitter?.value === 'whatsapp') {
     window.open(`https://wa.me/8617629173592?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');

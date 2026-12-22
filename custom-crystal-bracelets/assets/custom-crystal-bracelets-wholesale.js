@@ -38,6 +38,19 @@
     });
   });
 
+  // Accept only catalog values, leaving any restored buyer input untouched.
+  if (form.elements && window.location.search) {
+    const params = new URLSearchParams(window.location.search);
+    if (pageType === 'wholesale_crystal_bracelets' && params.get('stone') === 'citrine' && !form.elements.stone.value) {
+      form.elements.stone.value = 'Citrine';
+    }
+    if (pageType === 'custom_crystal_bracelets' && !form.elements.message.value) {
+      const signs = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+      const sign = params.get('zodiac');
+      if (signs.includes(sign)) form.elements.message.value = sign + ' zodiac bracelet collection. Please quote bracelet and printed card separately.';
+    }
+  }
+
   function trackContactIntent(method){
     if(typeof window.gtag === 'function'){
       window.gtag('event', 'contact_' + method + '_open', {
